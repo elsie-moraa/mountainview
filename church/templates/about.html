@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Location</h2>
+<p>{{ site_settings.location_text }}</p>
+{% if site_settings.gps_lat and site_settings.gps_lng %}
+<div class="ratio ratio-16x9 mb-3">
+  <iframe
+      src="https://www.google.com/maps?q={{ site_settings.gps_lat }},{{ site_settings.gps_lng }}&z=15&output=embed"
+      allowfullscreen="" loading="lazy"></iframe>
+</div>
+{% endif %}
+<p>This page can be edited in Admin → Site Settings.</p>
+{% endblock %}

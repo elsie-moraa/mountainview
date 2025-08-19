@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ object.first_name }} {{ object.last_name }}</h2>
+<div class="row">
+  <div class="col-md-4">
+    {% if object.photo %}<img src="{{ object.photo.url }}" class="img-fluid mb-3" alt="member">{% endif %}
+  </div>
+  <div class="col-md-8">
+    <table class="table">
+      <tr><th>Status</th><td>{{ object.get_status_display }}</td></tr>
+      <tr><th>Gender</th><td>{{ object.get_gender_display }}</td></tr>
+      <tr><th>Phone</th><td>{{ object.phone }}</td></tr>
+      <tr><th>Email</th><td>{{ object.email }}</td></tr>
+      <tr><th>Residence</th><td>{{ object.residence }}</td></tr>
+      <tr><th>Baptized</th><td>{{ object.baptized }}</td></tr>
+      <tr><th>Baptism Date</th><td>{{ object.baptism_date }}</td></tr>
+      <tr><th>Join Date</th><td>{{ object.join_date }}</td></tr>
+    </table>
+    <a class="btn btn-secondary" href="/members/">Back</a>
+    {% if user.is_authenticated %}
+      <a class="btn btn-warning" href="/members/{{ object.pk }}/edit/">Edit</a>
+      <a class="btn btn-danger" href="/members/{{ object.pk }}/delete/">Delete</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

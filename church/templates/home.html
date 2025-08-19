@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-2">
+    <h1 class="display-6">Welcome to {{ site_settings.church_name }}</h1>
+    <p class="lead">Located at {{ site_settings.location_text }}</p>
+    <p>Total registered members: <strong>{{ members_count }}</strong></p>
+  </div>
+</div>
+<h3 class="mt-4">Recent Projects</h3>
+<div class="row">
+  {% for p in projects %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      {% if p.cover_image %}<img src="{{ p.cover_image.url }}" class="card-img-top" alt="project">{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p>Status: {{ p.get_status_display }} | Raised: KES {{ p.amount_raised }} / {{ p.target_amount }}</p>
+        <a href="{{ p.get_absolute_url }}" class="btn btn-primary">View</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}<p>No projects yet.</p>{% endfor %}
+</div>
+
+<h3 class="mt-4">Photos</h3>
+<div class="row">
+  {% for photo in photos %}
+  <div class="col-md-4 mb-3">
+    <div class="card">
+      <img src="{{ photo.image.url }}" class="card-img-top" alt="photo">
+      <div class="card-body"><p class="card-text">{{ photo.caption }}</p></div>
+    </div>
+  </div>
+  {% empty %}<p>No photos yet.</p>{% endfor %}
+</div>
+{% endblock %}
